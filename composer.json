@@ -27,9 +27,12 @@
         }
     },
     "require": {
-        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "league/container": "^5.1"
     },
     "require-dev": {
+        "laminas/laminas-servicemanager": "^4.5",
+        "phpbench/phpbench": "^1.4",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpunit/phpunit": "^11.5.42",
@@ -43,6 +46,7 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "TyrssonBenchmark\\RepoTemplate\\": "bench/",
             "TyrssonIntegrationTest\\RepoTemplate\\": "test/integration/",
             "TyrssonTestAsset\\RepoTemplate\\": "test/asset/",
             "TyrssonTest\\RepoTemplate\\": "test/unit/"
@@ -63,6 +67,10 @@
         "sa": "vendor/bin/phpstan analyse --memory-limit=256M",
         "sa-gen-baseline": "vendor/bin/phpstan analyse --memory-limit=256M --generate-baseline",
         "sa-verbose": "vendor/bin/phpstan analyse --memory-limit=256M -vv",
-        "upload-coverage": "coveralls -v"
+        "upload-coverage": "coveralls -v",
+        "bench": "vendor/bin/phpbench run --report=default",
+        "bench:comparison": "vendor/bin/phpbench run bench/ContainerComparisonBench.php --report=default",
+        "bench:league": "vendor/bin/phpbench run bench/LeagueContainerBench.php --report=default",
+        "bench:laminas": "vendor/bin/phpbench run bench/LaminasServiceManagerBench.php --report=default"
     }
 }
